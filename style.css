@@ -17,6 +17,10 @@ body {
   font-family: "Inter", sans-serif;
 }
 
+body::-webkit-scrollbar {
+  display: none;
+}
+
 a {
   text-decoration: none;
 }
@@ -27,12 +31,18 @@ img {
 }
 
 .wrapper {
-  min-height: 100vh;
+  height: 87vh;
   background-color: var(--dark-color);
 }
 
+/* .wrapper {
+  min-height: 100vh;
+  background-color: var(--dark-color);
+} */
+
 .wrapper .container {
   max-width: 1200px;
+  height: auto;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -40,11 +50,11 @@ img {
 .search__container {
   background-color: var(--md-dark-color);
   width: 100%;
-  height: 180px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  }
+}
 
 .logo {
   padding: 16px 0;
@@ -59,15 +69,15 @@ img {
   display: flex;
   flex-wrap: wrap;
   position: relative;
-  }
-  
-.logo p {
+}
+
+.logo h1 {
   font-size: 32px;
   color: #fff;
   font-weight: bold;
 }
 
-.logo p span {
+.logo h1 span {
   color: var(--yellow-color);
 }
 
@@ -77,7 +87,7 @@ img {
   justify-content: center;
   flex-direction: column;
   position: relative;
-} 
+}
 
 .search__element h3 {
   align-self: center;
@@ -97,9 +107,9 @@ img {
   outline: none;
   color: var(--light-dark-color);
   width: 350px;
- }
+}
 
-.search-list {
+.search__list {
   position: absolute;
   right: 0;
   top: 100%;
@@ -108,7 +118,7 @@ img {
   z-index: 10;
 }
 
-.search-list .search-list-item {
+.search__list .search__list--item {
   background-color: var(--light-dark-color);
   padding: 8px;
   border-bottom: 1px solid var(--dark-color);
@@ -118,43 +128,52 @@ img {
   transition: background-color 200ms ease;
 }
 
-.search-list .search-list-item:hover {
+.search__list .search__list--item:hover {
   background-color: #1f1f1f;
 }
 
-.search-list-item {
+.search__list--item {
   display: flex;
   align-items: center;
 }
 
-.search-item-thumbnail img {
+.search__item--thumbnail img {
   width: 40px;
   margin-right: 16px;
 }
 
-.search-item-info h3 {
+.search__item--info h3 {
   font-weight: 600;
   font-size: 16px;
 }
 
-.search-item-info p {
+.search__item--info p {
   font-size: 12px;
   margin-top: 8px;
   font-weight: 600;
   opacity: 0.6;
 }
 
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16px;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
 /* Thumbnail */
 
-.search-list::-webkit-scrollbar {
+.search__list::-webkit-scrollbar {
   width: 8px;
 }
 
-.search-list::-webkit-scrollbar-track {
+.search__list::-webkit-scrollbar-track {
   box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
 }
 
-.search-list::-webkit-scrollbar-thumb {
+.search__list::-webkit-scrollbar-thumb {
   background-color: var(--yellow-color);
   outline: none;
   border-radius: 10px;
@@ -162,21 +181,21 @@ img {
 
 /* JS related classes */
 
-.hide-search-list {
+.hide__search--list {
   display: none;
 }
 
-.result-container {
+.result__container {
   padding: 48px 0;
 }
 
-.movie-poster img {
+.movie__poster img {
   max-width: 300px;
   margin: 0 auto;
   border: 4px solid #fff;
 }
 
-.movie-info {
+.movie__info {
   text-align: center;
   color: #fff;
   padding-top: 48px;
@@ -184,12 +203,12 @@ img {
 
 /* Movie Info Stylings */
 
-.movie-title {
+.movie__title {
   font-size: 32px;
   color: var(--yellow-color);
 }
 
-.movie-misc-info {
+.movie__misc--info {
   list-style-type: none;
   display: flex;
   align-items: center;
@@ -197,11 +216,11 @@ img {
   padding: 16px;
 }
 
-.movie-info .year {
+.movie__info .year {
   font-weight: 500;
 }
 
-.movie-info .rated {
+.movie__info .rated {
   background-color: var(--yellow-color);
   padding: 6px;
   margin: 0 6px;
@@ -209,51 +228,96 @@ img {
   font-weight: 600;
 }
 
-.movie-info .released {
+.movie__info .released {
   font-size: 16px;
   opacity: 0.9;
 }
 
-.movie-info .writer {
+.movie__info .writer {
   padding: 8px;
   margin: 16px 0;
 }
 
-.movie-info .genre {
+.movie__info .genre {
   background-color: var(--light-dark-color);
   display: inline-block;
   padding: 8px;
   border-radius: 3px;
 }
 
-.movie-info .plot {
+.movie__info .plot {
   max-width: 400px;
   margin: 16px auto;
 }
 
-.movie-info .language {
+.movie__info .language {
   color: var(--yellow-color);
   font-style: italic;
 }
 
-.movie-info .awards {
+.movie__info .awards {
   font-weight: 300;
   font-size: 16px;
 }
 
-.movie-info .awards i {
+.movie__info .awards i {
   color: var(--yellow-color);
   margin: 16px 12px 0 0;
 }
 
-.movie-info .ratings {
+.movie__info .ratings {
   margin-top: 24px;
 }
 
-.movie-info .ratings .rating {
+.movie__info .ratings .rating {
   display: inline-block;
   margin: 0 12px;
   text-align: center;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 24px 0;
+  color: #fff;
+  font-size: 14px;
+  background-color: var(--md-dark-color);
+  position: relative;
+}
+
+.footer__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer__logo--img {
+  width: 70px;
+}
+
+.footer__copyright {
+  color: white;
+}
+
+.footer__logo--popper {
+  position: absolute;
+  right: 0;
+  top: 16px;
+  font-weight: 700;
+  opacity: 0;
+  transition: all 300ms ease;
+  color: white;
+  visibility: hidden;
+}
+
+.footer__anchor {
+  position: relative;
+}
+
+.footer__anchor:hover .footer__logo--popper {
+  transform: translateX(60px);
+  opacity: 1;
 }
 
 /* Responsive Stylings */
@@ -270,18 +334,18 @@ img {
   .search__element h3 {
     font-size: 22px;
   }
-  .search-list {
+  .search__list {
     width: 90%;
     right: 50%;
     transform: translateX(50%);
   }
-  .search-list .search-list-item {
+  .search__list .search__list--item {
     width: 100%;
   }
-  .movie-misc-info {
+  .movie__misc--info {
     flex-direction: column;
   }
-  .movie-misc-info li:nth-child(2) {
+  .movie__misc--info li:nth-child(2) {
     margin: 12px 0;
   }
 }
@@ -293,22 +357,22 @@ img {
   .search__element h3 {
     margin-bottom: 0;
   }
-  .result-grid {
+  .result__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
-  .movie-info {
+  .movie__info {
     text-align: left;
     padding-top: 0;
   }
-  .movie-info .movie-misc-info {
+  .movie__info .movie__misc--info {
     justify-content: flex-start;
     padding-left: 0;
   }
-  .movie-info .plot {
+  .movie__info .plot {
     margin-left: 0;
   }
-  .movie-info .writer {
+  .movie__info .writer {
     padding-left: 0;
     margin-left: 0;
   }

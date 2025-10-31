@@ -1,73 +1,75 @@
 // Titles: https://www.omdbapi.com/?s=thor&page=1&apikey=20f0c3bf
 // details: http://www.omdbapi.com/?i=tt3896198&apikey=20f0c3bf
 
-const movieSearchBox = document.getElementById('movie-search-box');
-const searchList = document.getElementById('search-list');
-const resultGrid = document.getElementById('result-grid');
+const movieSearchBox = document.getElementById("movie__search--box");
+const searchList = document.getElementById("search__list");
+const resultGrid = document.getElementById("result__grid");
 
-async function fetchMovies(searchTerm){
-    const URL = `https://www.omdbapi.com/?s=${searchTerm}&page=1&apikey=20f0c3bf`;
-    const res = await fetch(`${URL}`);
-    const data = await res.json();
-    if(data.Response == "True") displayMovieList(data.Search);
+async function fetchMovies(searchTerm) {
+  const URL = `https://www.omdbapi.com/?s=${searchTerm}&page=1&apikey=20f0c3bf`;
+  const res = await fetch(`${URL}`);
+  const data = await res.json();
+  if (data.Response == "True") displayMovieList(data.Search);
 }
 
-function findMovies(){
-    let searchTerm = (movieSearchBox.value).trim();
-    if(searchTerm.length > 0){
-        searchList.classList.remove('hide-search-list');
-        fetchMovies(searchTerm);
-    } else {
-        searchList.classList.add('hide-search-list');
-    }
+function findMovies() {
+  let searchTerm = movieSearchBox.value.trim();
+  if (searchTerm.length > 0) {
+    searchList.classList.remove("hide__search--list");
+    fetchMovies(searchTerm);
+  } else {
+    searchList.classList.add("hide__search--list");
+  }
 }
 
-function displayMovieList(movies){
-    searchList.innerHTML = "";
-    for(let index = 0; index < movies.length; index++){
-        let movieListItem = document.createElement('div');
-        movieListItem.dataset.id = movies[index].imdbID; 
-        movieListItem.classList.add('search-list-item');
-        if(movies[index].Poster != "N/A")
-            moviePoster = movies[index].Poster;
-        else 
-            moviePoster = "imagenotfound.jpg";
+function displayMovieList(movies) {
+  searchList.innerHTML = "";
+  for (let index = 0; index < movies.length; index++) {
+    let movieListItem = document.createElement("div");
+    movieListItem.dataset.id = movies[index].imdbID;
+    movieListItem.classList.add("search__list--item");
+    if (movies[index].Poster != "N/A") moviePoster = movies[index].Poster;
+    else moviePoster = "imagenotfound.jpg";
 
-        movieListItem.innerHTML = `
-        <div class = "search-item-thumbnail">
+    movieListItem.innerHTML = `
+        <div class = "search__item--thumbnail">
             <img src = "${moviePoster}">
         </div>
-        <div class = "search-item-info">
+        <div class = "search__item--info">
             <h3>${movies[index].Title}</h3>
             <p>${movies[index].Year}</p>
         </div>
         `;
-        searchList.appendChild(movieListItem);
-    }
-    loadMovieDetails();
+    searchList.appendChild(movieListItem);
+  }
+  loadMovieDetails();
 }
 
-function loadMovieDetails(){
-    const searchListMovies = searchList.querySelectorAll('.search-list-item');
-    searchListMovies.forEach(movie => {
-        movie.addEventListener('click', async () => {
-            searchList.classList.add('hide-search-list');
-            movieSearchBox.value = "";
-            const result = await fetch(`https://www.omdbapi.com/?i=${movie.dataset.id}&apikey=20f0c3bf`);
-            const movieDetails = await result.json();
-            displayMovieDetails(movieDetails);
-        });
+function loadMovieDetails() {
+  const searchListMovies = searchList.querySelectorAll(".search__list--item");
+  searchListMovies.forEach((movie) => {
+    movie.addEventListener("click", async () => {
+      searchList.classList.add("hide__search--list");
+      movieSearchBox.value = "";
+      const result = await fetch(
+        `https://www.omdbapi.com/?i=${movie.dataset.id}&apikey=20f0c3bf`
+      );
+      const movieDetails = await result.json();
+      displayMovieDetails(movieDetails);
     });
+  });
 }
 
-function displayMovieDetails(details){
-    resultGrid.innerHTML = `
-    <div class = "movie-poster">
-        <img src = "${(details.Poster != "N/A") ? details.Poster : "image_not_found.png"}" alt = "movie poster">
+function displayMovieDetails(details) {
+  resultGrid.innerHTML = `
+    <div class = "movie__poster">
+        <img src = "${
+          details.Poster != "N/A" ? details.Poster : "image_not_found.png"
+        }" alt = "movie poster">
     </div>
-    <div class = "movie-info">
-        <h3 class = "movie-title">${details.Title}</h3>
-        <ul class = "movie-misc-info">
+    <div class = "movie__info">
+        <h3 class = "movie__title">${details.Title}</h3>
+        <ul class = "movie__misc--info">
             <li class = "year">Year: ${details.Year}</li>
             <li class = "rated">Ratings: ${details.Rated}</li>
             <li class = "released">Released: ${details.Released}</li>
@@ -77,7 +79,9 @@ function displayMovieDetails(details){
         <p class = "actors"><b>Actors: </b>${details.Actors}</p>
         <p class = "plot"><b>Plot:</b> ${details.Plot}</p>
         <p class = "language"><b>Language:</b> ${details.Language}</p>
-        <p class = "awards"><b><i class = "fas fa-award"></i></b> ${details.Awards}</p>
+        <p class = "awards"><b><i class = "fas fa-award"></i></b> ${
+          details.Awards
+        }</p>
         <br/>
         <p class = "boxoffice"><b>Box Office:</b> ${details.BoxOffice}</p>
         <br/>
@@ -86,8 +90,8 @@ function displayMovieDetails(details){
     `;
 }
 
-window.addEventListener('click', (event) => {
-    if(event.target.className != "form-control"){
-        searchList.classList.add('hide-search-list');
-    }
+window.addEventListener("click", (event) => {
+  if (event.target.className != "form__control") {
+    searchList.classList.add("hide__search--list");
+  }
 });
